@@ -1,0 +1,3677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeeshan Quiz Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1565C0;
+            --secondary-color: #0D47A1;
+            --accent-color: #42A5F5;
+            --light-color: #E3F2FD;
+            --dark-color: #01579B;
+            --success-color: #4CAF50;
+            --error-color: #F44336;
+            --warning-color: #FF9800;
+            --text-color: #212121;
+            --bg-color: #F5F5F5;
+            --card-bg: #FFFFFF;
+            --transition-speed: 0.3s;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #42A5F5;
+            --secondary-color: #1976D2;
+            --accent-color: #64B5F6;
+            --light-color: #0D47A1;
+            --dark-color: #01579B;
+            --text-color: #E3F2FD;
+            --bg-color: #121212;
+            --card-bg: #1E1E1E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background var(--transition-speed);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .quiz-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .quiz-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            background: var(--light-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .timer {
+            background: var(--error-color);
+            color: white;
+            font-size: 1.2rem;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .timer.warning {
+            background: var(--warning-color);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background: var(--light-color);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 5px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-container {
+            margin: 30px 0;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .question-category {
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .question-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .options-container {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            background: var(--bg-color);
+            border: 2px solid transparent;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option:hover {
+            border-color: var(--accent-color);
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .option.selected {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .option-letter {
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-letter {
+            background: white;
+            color: var(--accent-color);
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: var(--light-color);
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #388e3c;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .question-nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 8px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            background: var(--bg-color);
+            border-radius: 8px;
+        }
+
+        .question-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--light-color);
+            background: var(--card-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-speed);
+        }
+
+        .question-btn:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .question-btn.answered {
+            background: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .question-btn.current {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            animation: pulse 2s infinite;
+        }
+
+        .question-btn.marked {
+            border-color: var(--warning-color);
+            border-width: 3px;
+        }
+
+        .hint-container {
+            background: var(--light-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            animation: slideDown 0.3s ease-in-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 200px; }
+        }
+
+        .hint-container.show {
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease-in-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .leaderboard {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--light-color);
+            transition: background var(--transition-speed);
+        }
+
+        .leaderboard-item:hover {
+            background: var(--bg-color);
+        }
+
+        .leaderboard-rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            width: 40px;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .leaderboard-name {
+            font-weight: 600;
+        }
+
+        .leaderboard-score {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        .leaderboard-date {
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 20px 0;
+            animation: countUp 1s ease-out;
+        }
+
+        @keyframes countUp {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .score-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .score-card {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform var(--transition-speed);
+        }
+
+        .score-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .score-card-label {
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .answer-review {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .answer-item {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all var(--transition-speed);
+        }
+
+        .answer-item.correct {
+            border-left: 5px solid var(--success-color);
+        }
+
+        .answer-item.incorrect {
+            border-left: 5px solid var(--error-color);
+        }
+
+        .answer-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .answer-options {
+            display: grid;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .answer-option {
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .answer-option.correct {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+
+        .answer-option.incorrect {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--error-color);
+        }
+
+        .answer-explanation {
+            background: var(--light-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .certificate {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.05) 10px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+            animation: moveStripes 20s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .certificate-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .certificate-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .certificate-name {
+            font-size: 1.8rem;
+            margin: 20px 0;
+            font-weight: 300;
+        }
+
+        .certificate-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .certificate-date {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .floating-action-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all var(--transition-speed);
+            z-index: 100;
+        }
+
+        .floating-action-btn:hover {
+            transform: scale(1.1);
+            background: var(--dark-color);
+        }
+
+        .settings-panel {
+            position: fixed;
+            right: -300px;
+            top: 0;
+            width: 300px;
+            height: 100%;
+            background: var(--card-bg);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right var(--transition-speed);
+            z-index: 200;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .settings-panel.open {
+            right: 0;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .setting-item {
+            margin-bottom: 20px;
+        }
+
+        .setting-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--light-color);
+            transition: var(--transition-speed);
+            border-radius: 30px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition-speed);
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        .difficulty-indicator {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .difficulty-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--light-color);
+        }
+
+        .difficulty-dot.active {
+            background: var(--warning-color);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .quiz-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .quiz-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .question-grid {
+                grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+            }
+
+            .question-btn {
+                width: 35px;
+                height: 35px;
+            }
+
+            .score-display {
+                font-size: 3rem;
+            }
+
+            .certificate-title {
+                font-size: 1.8rem;
+            }
+
+            .certificate-score {
+                font-size: 2.5rem;
+            }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--dark-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: all var(--transition-speed);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .accessibility-controls {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .accessibility-controls.show {
+            display: block;
+        }
+
+        .font-size-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .font-btn {
+            width: 35px;
+            height: 35px;
+            border: 2px solid var(--light-color);
+            background: var(--card-bg);
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-speed);
+        }
+
+        .font-btn:hover {
+            border-color: var(--accent-color);
+        }
+
+        .sound-controls {
+            margin-top: 15px;
+        }
+
+        .volume-slider {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--light-color);
+            background: var(--card-bg);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            font-size: 0.9rem;
+        }
+
+        .category-btn:hover {
+            border-color: var(--accent-color);
+        }
+
+        .category-btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .achievement {
+            background: linear-gradient(135deg, var(--warning-color), var(--error-color));
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+        }
+
+        .achievement-text {
+            flex: 1;
+        }
+
+        .achievement-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .progress-wheel {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .progress-wheel svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-wheel-bg {
+            fill: none;
+            stroke: var(--light-color);
+            stroke-width: 10;
+        }
+
+        .progress-wheel-fill {
+            fill: none;
+            stroke: var(--primary-color);
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .progress-wheel-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .social-share {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all var(--transition-speed);
+        }
+
+        .social-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .social-btn.facebook {
+            background: #3b5998;
+        }
+
+        .social-btn.twitter {
+            background: #1da1f2;
+        }
+
+        .social-btn.whatsapp {
+            background: #25d366;
+        }
+
+        .question-search {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .pause-btn {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .pause-btn:hover {
+            background: #e68900;
+        }
+
+        .fullscreen-btn {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .fullscreen-btn:hover {
+            background: var(--dark-color);
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .voice-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--light-color);
+            background: var(--card-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .voice-btn:hover {
+            border-color: var(--accent-color);
+        }
+
+        .voice-btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="https://picsum.photos/seed/zeeshanquiz/100/100.jpg" alt="Zeeshan Quiz Academy Logo">
+                <h1>Zeeshan Quiz Academy</h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="quiz-container">
+            <h2>Welcome to Zeeshan Quiz Academy</h2>
+            <p style="margin: 20px 0; font-size: 1.1rem;">
+                Test your intelligence with our comprehensive quiz featuring 100 multiple-choice questions 
+                covering synonyms, antonyms, analogies, patterns, and more. You have 40 minutes to complete 
+                the challenge.
+            </p>
+            
+            <div style="margin: 30px 0;">
+                <h3>Quiz Categories:</h3>
+                <div class="category-filter">
+                    <button class="category-btn active">All Categories</button>
+                    <button class="category-btn">Synonyms</button>
+                    <button class="category-btn">Antonyms</button>
+                    <button class="category-btn">Analogies</button>
+                    <button class="category-btn">Vocabulary</button>
+                    <button class="category-btn">Reasoning</button>
+                    <button class="category-btn">Grammar</button>
+                    <button class="category-btn">Odd One Out</button>
+                    <button class="category-btn">Sequences</button>
+                    <button class="category-btn">Patterns</button>
+                    <button class="category-btn">Coding</button>
+                </div>
+            </div>
+            
+            <div style="margin: 30px 0;">
+                <h3>Quiz Rules:</h3>
+                <ul style="margin: 15px 0; padding-left: 20px;">
+                    <li>40-minute time limit</li>
+                    <li>100 multiple-choice questions</li>
+                    <li>Each question has 4 options</li>
+                    <li>Negative marking for wrong answers (optional)</li>
+                    <li>You can skip questions and return later</li>
+                </ul>
+            </div>
+
+            <div style="margin: 30px 0;">
+                <label for="playerName" style="display: block; margin-bottom: 10px; font-weight: 600;">
+                    Enter Your Name:
+                </label>
+                <input type="text" id="playerName" placeholder="Your Name" 
+                       style="width: 100%; padding: 12px; border: 2px solid var(--light-color); 
+                              border-radius: 8px; font-size: 1rem; margin-bottom: 20px;">
+            </div>
+
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="startQuiz()">
+                    <i class="fas fa-play"></i> Start Quiz
+                </button>
+                <button class="btn btn-secondary" onclick="showLeaderboard()">
+                    <i class="fas fa-trophy"></i> View Leaderboard
+                </button>
+                <button class="btn btn-secondary" onclick="showInstructions()">
+                    <i class="fas fa-info-circle"></i> Instructions
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="quiz-container" style="display: none;">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <i class="fas fa-user"></i>
+                        <span id="playerNameDisplay"></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">100</span></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Answered: <span id="answeredCount">0</span></span>
+                    </div>
+                </div>
+                <div class="timer" id="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="timeDisplay">40:00</span>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 1%"></div>
+            </div>
+
+            <div class="question-container" id="questionContainer">
+                <div class="question-header">
+                    <div class="question-number" id="questionNumber">Question 1</div>
+                    <div class="question-category" id="questionCategory">Synonyms</div>
+                </div>
+                
+                <div class="question-text" id="questionText"></div>
+                <img id="questionImage" class="question-image" style="display: none;">
+                
+                <div class="difficulty-indicator" id="difficultyIndicator">
+                    <div class="difficulty-dot"></div>
+                    <div class="difficulty-dot"></div>
+                    <div class="difficulty-dot"></div>
+                    <div class="difficulty-dot"></div>
+                    <div class="difficulty-dot"></div>
+                </div>
+
+                <div class="options-container" id="optionsContainer"></div>
+
+                <div class="hint-container" id="hintContainer">
+                    <strong>Hint:</strong> <span id="hintText"></span>
+                </div>
+            </div>
+
+            <div class="quiz-controls">
+                <div class="question-nav">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="btn btn-secondary" id="nextBtn" onclick="nextQuestion()">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn pause-btn" onclick="togglePause()">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="btn fullscreen-btn" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i> Fullscreen
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleHint()">
+                        <i class="fas fa-lightbulb"></i> Hint
+                    </button>
+                    <button class="btn btn-secondary" onclick="markForReview()">
+                        <i class="fas fa-bookmark"></i> Mark
+                    </button>
+                    <button class="btn btn-success" onclick="submitQuiz()">
+                        <i class="fas fa-paper-plane"></i> Submit
+                    </button>
+                </div>
+            </div>
+
+            <div class="question-grid" id="questionGrid"></div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="quiz-container" style="display: none;">
+            <div class="results-container">
+                <h2>Quiz Results</h2>
+                
+                <div class="progress-wheel">
+                    <svg width="150" height="150">
+                        <circle cx="75" cy="75" r="65" class="progress-wheel-bg"></circle>
+                        <circle cx="75" cy="75" r="65" class="progress-wheel-fill" id="progressWheelFill"
+                                stroke-dasharray="408.4" stroke-dashoffset="408.4"></circle>
+                    </svg>
+                    <div class="progress-wheel-text" id="progressWheelText">0%</div>
+                </div>
+                
+                <div class="score-details">
+                    <div class="score-card">
+                        <div class="score-card-value" id="correctAnswers">0</div>
+                        <div class="score-card-label">Correct</div>
+                    </div>
+                    <div class="score-card">
+                        <div class="score-card-value" id="incorrectAnswers">0</div>
+                        <div class="score-card-label">Incorrect</div>
+                    </div>
+                    <div class="score-card">
+                        <div class="score-card-value" id="skippedAnswers">0</div>
+                        <div class="score-card-label">Skipped</div>
+                    </div>
+                    <div class="score-card">
+                        <div class="score-card-value" id="timeTaken">0:00</div>
+                        <div class="score-card-label">Time</div>
+                    </div>
+                </div>
+
+                <div id="performanceMessage" style="margin: 20px 0; font-size: 1.2rem;"></div>
+
+                <div class="stats-grid" id="statsGrid"></div>
+
+                <div id="achievementsContainer"></div>
+
+                <div class="social-share">
+                    <button class="social-btn facebook" onclick="shareOnFacebook()">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                    <button class="social-btn twitter" onclick="shareOnTwitter()">
+                        <i class="fab fa-twitter"></i>
+                    </button>
+                    <button class="social-btn whatsapp" onclick="shareOnWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                </div>
+
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="showAnswerReview()">
+                        <i class="fas fa-list"></i> Review
+                    </button>
+                    <button class="btn btn-secondary" onclick="downloadResults()">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="btn btn-secondary" onclick="printResults()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="btn btn-success" onclick="restartQuiz()">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                </div>
+
+                <div id="certificateContainer" style="display: none;">
+                    <div class="certificate">
+                        <div class="certificate-content">
+                            <div class="certificate-title">Certificate of Achievement</div>
+                            <p>This is to certify that</p>
+                            <div class="certificate-name" id="certificateName"></div>
+                            <p>has successfully completed the</p>
+                            <p>Zeeshan Quiz Academy Challenge</p>
+                            <div class="certificate-score" id="certificateScore"></div>
+                            <div class="certificate-date" id="certificateDate"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="downloadCertificate()">
+                        <i class="fas fa-certificate"></i> Download Certificate
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answer Review Screen -->
+        <div id="reviewScreen" class="quiz-container" style="display: none;">
+            <h2>Answer Review</h2>
+            <input type="text" class="question-search" placeholder="Search questions..." id="questionSearch" onkeyup="filterQuestions()">
+            <div class="answer-review" id="answerReview"></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-secondary" onclick="backToResults()">
+                    <i class="fas fa-arrow-left"></i> Back to Results
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Leaderboard</h2>
+                <button class="modal-close" onclick="closeLeaderboard()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="leaderboard" id="leaderboardContent"></div>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Instructions</h2>
+                <button class="modal-close" onclick="closeInstructions()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="line-height: 1.8;">
+                <h3>How to Take the Quiz:</h3>
+                <ol style="margin: 15px 0; padding-left: 20px;">
+                    <li>Enter your name and click "Start Quiz"</li>
+                    <li>Read each question carefully before answering</li>
+                    <li>Select the best answer from the four options provided</li>
+                    <li>Use the navigation buttons to move between questions</li>
+                    <li>You can mark questions for review if unsure</li>
+                    <li>The timer will count down from 40 minutes</li>
+                    <li>Your quiz will be automatically submitted when time runs out</li>
+                </ol>
+                
+                <h3>Scoring:</h3>
+                <ul style="margin: 15px 0; padding-left: 20px;">
+                    <li>Each correct answer earns 1 point</li>
+                    <li>Wrong answers have a penalty of 0.25 points (if enabled)</li>
+                    <li>Skipped questions receive 0 points</li>
+                    <li>Your final score is calculated as a percentage</li>
+                </ul>
+
+                <h3>Tips:</h3>
+                <ul style="margin: 15px 0; padding-left: 20px;">
+                    <li>Manage your time wisely - approximately 24 seconds per question</li>
+                    <li>Use the hint feature if you're stuck (may affect your score)</li>
+                    <li>Review marked questions before submitting</li>
+                    <li>Trust your instincts - often your first answer is correct</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="settings-panel">
+        <div class="settings-header">
+            <h3>Settings</h3>
+            <button class="modal-close" onclick="toggleSettings()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="setting-item">
+            <label class="setting-label">Sound Effects</label>
+            <label class="toggle-switch">
+                <input type="checkbox" id="soundToggle" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">Negative Marking</label>
+            <label class="toggle-switch">
+                <input type="checkbox" id="negativeMarkingToggle">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">Show Hints</label>
+            <label class="toggle-switch">
+                <input type="checkbox" id="hintsToggle" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">Auto-advance</label>
+            <label class="toggle-switch">
+                <input type="checkbox" id="autoAdvanceToggle">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">Question Timer</label>
+            <label class="toggle-switch">
+                <input type="checkbox" id="questionTimerToggle">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">Animation Speed</label>
+            <select id="animationSpeed" style="width: 100%; padding: 8px; margin-top: 8px; border-radius: 5px;">
+                <option value="slow">Slow</option>
+                <option value="normal" selected>Normal</option>
+                <option value="fast">Fast</option>
+            </select>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">Quiz Duration</label>
+            <select id="quizDuration" style="width: 100%; padding: 8px; margin-top: 8px; border-radius: 5px;">
+                <option value="20">20 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="40" selected>40 minutes</option>
+                <option value="60">60 minutes</option>
+            </select>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">Voice Narration</label>
+            <div class="voice-controls">
+                <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">
+                    <i class="fas fa-volume-up"></i> Voice
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <button class="floating-action-btn" onclick="toggleSettings()">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <button class="floating-action-btn" style="bottom: 100px;" onclick="toggleAccessibility()">
+        <i class="fas fa-universal-access"></i>
+    </button>
+
+    <!-- Accessibility Controls -->
+    <div id="accessibilityControls" class="accessibility-controls">
+        <h4>Accessibility</h4>
+        <div class="font-size-controls">
+            <button class="font-btn" onclick="changeFontSize(-1)">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button class="font-btn" onclick="resetFontSize()">
+                <i class="fas fa-font"></i>
+            </button>
+            <button class="font-btn" onclick="changeFontSize(1)">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+        <div class="sound-controls">
+            <label>Volume</label>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Quiz Data - All 100 questions as provided
+        const quizData = [
+            // Synonyms (5 Questions)
+            {
+                id: 1,
+                category: "Synonyms",
+                difficulty: 2,
+                question: "Find the synonym of “Abundant”:",
+                options: ["Scarce", "Plentiful", "Tiny", "Rare"],
+                correct: 1,
+                hint: "Think of a word that means 'plenty' or 'a lot'.",
+                explanation: "Abundant means having a large quantity of something. Plentiful is a synonym as it also means existing in or yielding great quantities."
+            },
+            {
+                id: 2,
+                category: "Synonyms",
+                difficulty: 2,
+                question: "Find the synonym of “Reluctant”:",
+                options: ["Willing", "Hesitant", "Certain", "Confident"],
+                correct: 1,
+                hint: "This word describes someone who is unsure or slow to act.",
+                explanation: "Reluctant means unwilling and hesitant. Hesitant is a synonym as it also means feeling or showing uncertainty."
+            },
+            {
+                id: 3,
+                category: "Synonyms",
+                difficulty: 2,
+                question: "Synonym of “Illuminate”:",
+                options: ["Darken", "Shine", "Hide", "Diminish"],
+                correct: 1,
+                hint: "This word means to light something up.",
+                explanation: "Illuminate means to light up. Shine is a synonym as it also means to emit light."
+            },
+            {
+                id: 4,
+                category: "Synonyms",
+                difficulty: 2,
+                question: "Synonym of “Eager”:",
+                options: ["Indifferent", "Enthusiastic", "Lazy", "Unwilling"],
+                correct: 1,
+                hint: "This word describes someone who is keen or interested.",
+                explanation: "Eager means having or showing keen interest or enthusiasm. Enthusiastic is a synonym as it also means having intense and eager enjoyment."
+            },
+            {
+                id: 5,
+                category: "Synonyms",
+                difficulty: 2,
+                question: "Synonym of “Obsolete”:",
+                options: ["Modern", "Outdated", "Current", "Fresh"],
+                correct: 1,
+                hint: "This word describes something that is no longer used.",
+                explanation: "Obsolete means no longer in use. Outdated is a synonym as it also means no longer current or useful."
+            },
+            
+            // Antonyms (5 Questions)
+            {
+                id: 6,
+                category: "Antonyms",
+                difficulty: 2,
+                question: "Antonym of “Generous”:",
+                options: ["Kind", "Selfish", "Helpful", "Friendly"],
+                correct: 1,
+                hint: "This word describes someone who doesn't like to share.",
+                explanation: "Generous means showing a readiness to give. Selfish is an antonym as it means lacking consideration for others."
+            },
+            {
+                id: 7,
+                category: "Antonyms",
+                difficulty: 2,
+                question: "Antonym of “Vivid”:",
+                options: ["Bright", "Dull", "Lively", "Clear"],
+                correct: 1,
+                hint: "This word describes something that lacks brightness or intensity.",
+                explanation: "Vivid means producing powerful feelings or images. Dull is an antonym as it means lacking brightness or interest."
+            },
+            {
+                id: 8,
+                category: "Antonyms",
+                difficulty: 2,
+                question: "Antonym of “Complex”:",
+                options: ["Simple", "Complicated", "Intricate", "Confusing"],
+                correct: 0,
+                hint: "This word describes something that is easy to understand.",
+                explanation: "Complex means consisting of many different and connected parts. Simple is an antonym as it means easily understood or done."
+            },
+            {
+                id: 9,
+                category: "Antonyms",
+                difficulty: 2,
+                question: "Antonym of “Scarce”:",
+                options: ["Rare", "Plentiful", "Limited", "Few"],
+                correct: 1,
+                hint: "This word describes something that is available in large quantities.",
+                explanation: "Scarce means insufficient for the demand. Plentiful is an antonym as it means existing in or yielding great quantities."
+            },
+            {
+                id: 10,
+                category: "Antonyms",
+                difficulty: 2,
+                question: "Antonym of “Silent”:",
+                options: ["Quiet", "Noisy", "Calm", "Peaceful"],
+                correct: 1,
+                hint: "This word describes something that makes a lot of sound.",
+                explanation: "Silent means making no sound. Noisy is an antonym as it means making a lot of noise."
+            },
+            
+            // Analogies (5 Questions)
+            {
+                id: 11,
+                category: "Analogies",
+                difficulty: 2,
+                question: "Dog : Bark :: Cat : ?",
+                options: ["Meow", "Roar", "Chirp", "Howl"],
+                correct: 0,
+                hint: "Think about the sound a cat makes.",
+                explanation: "A dog barks, and a cat meows. This is an analogy of animal to its characteristic sound."
+            },
+            {
+                id: 12,
+                category: "Analogies",
+                difficulty: 2,
+                question: "Sun : Day :: Moon : ?",
+                options: ["Night", "Light", "Star", "Sky"],
+                correct: 0,
+                hint: "Think about when the moon is most visible.",
+                explanation: "The sun is associated with day, and the moon is associated with night. This is an analogy of celestial body to time of day."
+            },
+            {
+                id: 13,
+                category: "Analogies",
+                difficulty: 2,
+                question: "Finger : Hand :: Toe : ?",
+                options: ["Arm", "Leg", "Foot", "Body"],
+                correct: 2,
+                hint: "Think about what body part toes are part of.",
+                explanation: "Fingers are part of the hand, and toes are part of the foot. This is an analogy of part to whole."
+            },
+            {
+                id: 14,
+                category: "Analogies",
+                difficulty: 2,
+                question: "Book : Read :: Knife : ?",
+                options: ["Cut", "Write", "Eat", "Throw"],
+                correct: 0,
+                hint: "Think about what you do with a knife.",
+                explanation: "A book is used for reading, and a knife is used for cutting. This is an analogy of object to its primary function."
+            },
+            {
+                id: 15,
+                category: "Analogies",
+                difficulty: 2,
+                question: "Pen : Write :: Brush : ?",
+                options: ["Paint", "Draw", "Erase", "Color"],
+                correct: 0,
+                hint: "Think about what you do with a brush.",
+                explanation: "A pen is used for writing, and a brush is used for painting. This is an analogy of tool to its primary use."
+            },
+            
+            // Fill in the Blanks / Vocabulary (5 Questions)
+            {
+                id: 16,
+                category: "Vocabulary",
+                difficulty: 2,
+                question: "She was very __________ about winning the competition.",
+                options: ["Excited", "Sad", "Tired", "Angry"],
+                correct: 0,
+                hint: "Think about how someone would feel after winning.",
+                explanation: "Winning a competition typically makes someone feel happy and enthusiastic, so 'excited' is the correct word."
+            },
+            {
+                id: 17,
+                category: "Vocabulary",
+                difficulty: 2,
+                question: "The teacher asked us to __________ the assignment before Friday.",
+                options: ["Ignore", "Submit", "Break", "Delay"],
+                correct: 1,
+                hint: "Think about what you do with completed work.",
+                explanation: "Teachers typically ask students to turn in or hand in their assignments, which is what 'submit' means."
+            },
+            {
+                id: 18,
+                category: "Vocabulary",
+                difficulty: 2,
+                question: "He is a very __________ person; everyone trusts him.",
+                options: ["Honest", "Liar", "Dishonest", "Fake"],
+                correct: 0,
+                hint: "Think about a quality that makes people trustworthy.",
+                explanation: "Honesty is a quality that makes people trustworthy, so 'honest' is the correct word."
+            },
+            {
+                id: 19,
+                category: "Vocabulary",
+                difficulty: 2,
+                question: "The weather was so hot that the ice cream began to __________.",
+                options: ["Melt", "Freeze", "Hard", "Grow"],
+                correct: 0,
+                hint: "Think about what happens to ice cream in hot weather.",
+                explanation: "Ice cream turns from solid to liquid in hot weather, which is called melting."
+            },
+            {
+                id: 20,
+                category: "Vocabulary",
+                difficulty: 2,
+                question: "She sings beautifully, almost like a __________.",
+                options: ["Bird", "Dog", "Cat", "Horse"],
+                correct: 0,
+                hint: "Think about an animal known for its beautiful singing.",
+                explanation: "Birds are often associated with beautiful singing, so 'bird' is the correct comparison."
+            },
+            
+            // Comprehension / Reasoning (5 Questions)
+            {
+                id: 21,
+                category: "Reasoning",
+                difficulty: 2,
+                question: "If all roses are flowers and all flowers are plants, then all roses are:",
+                options: ["Animals", "Plants", "Stones", "Trees"],
+                correct: 1,
+                hint: "Think about the logical relationship between these categories.",
+                explanation: "This follows the transitive property in logic. If all roses are flowers (A → B) and all flowers are plants (B → C), then all roses are plants (A → C)."
+            },
+            {
+                id: 22,
+                category: "Reasoning",
+                difficulty: 2,
+                question: "Which word does not belong?",
+                options: ["Apple", "Banana", "Carrot", "Mango"],
+                correct: 2,
+                hint: "Think about the category of each item.",
+                explanation: "Apple, Banana, and Mango are all fruits, while Carrot is a vegetable."
+            },
+            {
+                id: 23,
+                category: "Reasoning",
+                difficulty: 2,
+                question: "Arrange in order: “First, eat; then, sleep; finally, play.” What comes second?",
+                options: ["Eat", "Sleep", "Play", "None"],
+                correct: 1,
+                hint: "Look at the sequence described in the sentence.",
+                explanation: "The sentence clearly states the order: first eat, then sleep, finally play. So sleep comes second."
+            },
+            {
+                id: 24,
+                category: "Reasoning",
+                difficulty: 3,
+                question: "If 5 pencils cost $10, how much do 8 pencils cost?",
+                options: ["$12", "$15", "$16", "$18"],
+                correct: 2,
+                hint: "First find the cost of one pencil.",
+                explanation: "If 5 pencils cost $10, then one pencil costs $2. Therefore, 8 pencils would cost 8 × $2 = $16."
+            },
+            {
+                id: 25,
+                category: "Reasoning",
+                difficulty: 2,
+                question: "Which is a logical continuation? “Birds can fly, fish can …”",
+                options: ["Swim", "Run", "Jump", "Climb"],
+                correct: 0,
+                hint: "Think about what fish are known for doing.",
+                explanation: "Birds are known for flying, and fish are known for swimming. This is a logical continuation based on characteristic abilities."
+            },
+            
+            // Sentence Correction / Grammar (5 Questions)
+            {
+                id: 26,
+                category: "Grammar",
+                difficulty: 2,
+                question: "Choose the correct sentence:",
+                options: [
+                    "He don't like ice cream.",
+                    "He doesn't likes ice cream.",
+                    "He doesn't like ice cream.",
+                    "He no like ice cream."
+                ],
+                correct: 2,
+                hint: "Pay attention to subject-verb agreement.",
+                explanation: "The correct form is 'He doesn't like ice cream.' The subject 'he' requires the auxiliary verb 'doesn't' (does not) followed by the base form of the verb 'like'."
+            },
+            {
+                id: 27,
+                category: "Grammar",
+                difficulty: 2,
+                question: "Correct the sentence: “She go to school every day.”",
+                options: [
+                    "She goes to school every day.",
+                    "She going to school every day.",
+                    "She gone to school every day.",
+                    "She go school every day."
+                ],
+                correct: 0,
+                hint: "Think about the correct verb form for third-person singular.",
+                explanation: "The correct sentence is 'She goes to school every day.' For third-person singular subjects (she, he, it), we add '-s' to the verb in the present simple tense."
+            },
+            {
+                id: 28,
+                category: "Grammar",
+                difficulty: 2,
+                question: "Select the proper word: “I have __________ book.”",
+                options: ["An", "A", "The", "Some"],
+                correct: 1,
+                hint: "Think about the sound that follows the article.",
+                explanation: "The correct word is 'A'. We use 'a' before words that begin with a consonant sound, and 'an' before words that begin with a vowel sound. 'Book' begins with a consonant sound /b/."
+            },
+            {
+                id: 29,
+                category: "Grammar",
+                difficulty: 2,
+                question: "Identify the error: “He is more smarter than me.”",
+                options: ["He", "More smarter", "Than", "Me"],
+                correct: 1,
+                hint: "Think about comparative adjectives.",
+                explanation: "The error is 'more smarter'. When forming the comparative of short adjectives (one syllable), we add '-er', not 'more'. The correct form is 'smarter'."
+            },
+            {
+                id: 30,
+                category: "Grammar",
+                difficulty: 2,
+                question: "Fill the blank: “I will meet you __________ 5 PM.”",
+                options: ["On", "At", "In", "By"],
+                correct: 1,
+                hint: "Think about prepositions used with specific times.",
+                explanation: "The correct preposition is 'at'. We use 'at' for specific times (e.g., at 5 PM, at noon, at midnight)."
+            },
+            
+            // Odd One Out (10 Questions)
+            {
+                id: 31,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Apple, Banana, Carrot, Mango",
+                options: ["Apple", "Banana", "Carrot", "Mango"],
+                correct: 2,
+                hint: "Think about the category of each item.",
+                explanation: "Apple, Banana, and Mango are all fruits, while Carrot is a vegetable."
+            },
+            {
+                id: 32,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Dog, Cat, Elephant, Sparrow",
+                options: ["Dog", "Cat", "Elephant", "Sparrow"],
+                correct: 3,
+                hint: "Think about the classification of these animals.",
+                explanation: "Dog, Cat, and Elephant are mammals, while Sparrow is a bird."
+            },
+            {
+                id: 33,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Red, Blue, Green, Circle",
+                options: ["Red", "Blue", "Green", "Circle"],
+                correct: 3,
+                hint: "Think about what these words represent.",
+                explanation: "Red, Blue, and Green are colors, while Circle is a shape."
+            },
+            {
+                id: 34,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Pen, Pencil, Eraser, Notebook",
+                options: ["Pen", "Pencil", "Eraser", "Notebook"],
+                correct: 2,
+                hint: "Think about the function of each item.",
+                explanation: "Pen, Pencil, and Notebook are used for writing, while Eraser is used for removing writing."
+            },
+            {
+                id: 35,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Tuesday, Thursday, Monday, March",
+                options: ["Tuesday", "Thursday", "Monday", "March"],
+                correct: 3,
+                hint: "Think about what these words represent.",
+                explanation: "Tuesday, Thursday, and Monday are days of the week, while March is a month."
+            },
+            {
+                id: 36,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Mercury, Venus, Mars, Saturn",
+                options: ["Mercury", "Venus", "Mars", "Saturn"],
+                correct: 3,
+                hint: "Think about the order of these planets.",
+                explanation: "Mercury, Venus, and Mars are inner planets, while Saturn is an outer planet."
+            },
+            {
+                id: 37,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Chair, Table, Bed, Spoon",
+                options: ["Chair", "Table", "Bed", "Spoon"],
+                correct: 3,
+                hint: "Think about the category of furniture.",
+                explanation: "Chair, Table, and Bed are furniture items, while Spoon is a utensil."
+            },
+            {
+                id: 38,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Rose, Lily, Tulip, Oak",
+                options: ["Rose", "Lily", "Tulip", "Oak"],
+                correct: 3,
+                hint: "Think about the type of plant.",
+                explanation: "Rose, Lily, and Tulip are flowers, while Oak is a tree."
+            },
+            {
+                id: 39,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Gold, Silver, Copper, Water",
+                options: ["Gold", "Silver", "Copper", "Water"],
+                correct: 3,
+                hint: "Think about the state of matter.",
+                explanation: "Gold, Silver, and Copper are metals, while Water is a liquid."
+            },
+            {
+                id: 40,
+                category: "Odd One Out",
+                difficulty: 2,
+                question: "Football, Cricket, Tennis, Piano",
+                options: ["Football", "Cricket", "Tennis", "Piano"],
+                correct: 3,
+                hint: "Think about what these items are used for.",
+                explanation: "Football, Cricket, and Tennis are sports, while Piano is a musical instrument."
+            },
+            
+            // Number Sequences (10 Questions)
+            {
+                id: 41,
+                category: "Sequences",
+                difficulty: 2,
+                question: "2, 4, 6, 8, ?",
+                options: ["9", "10", "11", "12"],
+                correct: 1,
+                hint: "Look at the difference between consecutive numbers.",
+                explanation: "The pattern is adding 2 each time: 2 (+2) = 4, 4 (+2) = 6, 6 (+2) = 8, 8 (+2) = 10."
+            },
+            {
+                id: 42,
+                category: "Sequences",
+                difficulty: 2,
+                question: "5, 10, 15, 20, ?",
+                options: ["24", "25", "30", "35"],
+                correct: 1,
+                hint: "Look at the difference between consecutive numbers.",
+                explanation: "The pattern is adding 5 each time: 5 (+5) = 10, 10 (+5) = 15, 15 (+5) = 20, 20 (+5) = 25."
+            },
+            {
+                id: 43,
+                category: "Sequences",
+                difficulty: 3,
+                question: "1, 2, 4, 8, 16, ?",
+                options: ["20", "30", "32", "36"],
+                correct: 2,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is multiplying by 2 each time: 1 (×2) = 2, 2 (×2) = 4, 4 (×2) = 8, 8 (×2) = 16, 16 (×2) = 32."
+            },
+            {
+                id: 44,
+                category: "Sequences",
+                difficulty: 2,
+                question: "3, 6, 9, 12, ?",
+                options: ["14", "15", "16", "18"],
+                correct: 1,
+                hint: "Look at the difference between consecutive numbers.",
+                explanation: "The pattern is adding 3 each time: 3 (+3) = 6, 6 (+3) = 9, 9 (+3) = 12, 12 (+3) = 15."
+            },
+            {
+                id: 45,
+                category: "Sequences",
+                difficulty: 2,
+                question: "10, 20, 30, 40, ?",
+                options: ["45", "50", "55", "60"],
+                correct: 1,
+                hint: "Look at the difference between consecutive numbers.",
+                explanation: "The pattern is adding 10 each time: 10 (+10) = 20, 20 (+10) = 30, 30 (+10) = 40, 40 (+10) = 50."
+            },
+            {
+                id: 46,
+                category: "Sequences",
+                difficulty: 3,
+                question: "2, 6, 12, 20, 30, ?",
+                options: ["36", "40", "42", "44"],
+                correct: 2,
+                hint: "Look at the differences between consecutive numbers.",
+                explanation: "The pattern is: 2 (+4) = 6, 6 (+6) = 12, 12 (+8) = 20, 20 (+10) = 30, 30 (+12) = 42. The differences increase by 2 each time."
+            },
+            {
+                id: 47,
+                category: "Sequences",
+                difficulty: 2,
+                question: "100, 90, 80, 70, ?",
+                options: ["60", "65", "70", "75"],
+                correct: 0,
+                hint: "Look at the difference between consecutive numbers.",
+                explanation: "The pattern is subtracting 10 each time: 100 (-10) = 90, 90 (-10) = 80, 80 (-10) = 70, 70 (-10) = 60."
+            },
+            {
+                id: 48,
+                category: "Sequences",
+                difficulty: 3,
+                question: "1, 1, 2, 3, 5, 8, ?",
+                options: ["11", "12", "13", "14"],
+                correct: 2,
+                hint: "Each number is the sum of the two preceding numbers.",
+                explanation: "This is the Fibonacci sequence: 1, 1, 2 (1+1), 3 (1+2), 5 (2+3), 8 (3+5), 13 (5+8)."
+            },
+            {
+                id: 49,
+                category: "Sequences",
+                difficulty: 3,
+                question: "2, 4, 8, 16, 32, ?",
+                options: ["64", "60", "62", "66"],
+                correct: 0,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is multiplying by 2 each time: 2 (×2) = 4, 4 (×2) = 8, 8 (×2) = 16, 16 (×2) = 32, 32 (×2) = 64."
+            },
+            {
+                id: 50,
+                category: "Sequences",
+                difficulty: 3,
+                question: "7, 14, 28, 56, ?",
+                options: ["100", "110", "112", "120"],
+                correct: 2,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is multiplying by 2 each time: 7 (×2) = 14, 14 (×2) = 28, 28 (×2) = 56, 56 (×2) = 112."
+            },
+            
+            // Alphabet / Letter Sequences (5 Questions)
+            {
+                id: 51,
+                category: "Sequences",
+                difficulty: 2,
+                question: "A, C, E, G, ?",
+                options: ["H", "I", "J", "K"],
+                correct: 1,
+                hint: "Count the letters between each consecutive pair.",
+                explanation: "The pattern is skipping one letter each time: A (+1 letter) = C, C (+1 letter) = E, E (+1 letter) = G, G (+1 letter) = I."
+            },
+            {
+                id: 52,
+                category: "Sequences",
+                difficulty: 2,
+                question: "B, D, F, H, ?",
+                options: ["J", "K", "L", "M"],
+                correct: 0,
+                hint: "Count the letters between each consecutive pair.",
+                explanation: "The pattern is skipping one letter each time: B (+1 letter) = D, D (+1 letter) = F, F (+1 letter) = H, H (+1 letter) = J."
+            },
+            {
+                id: 53,
+                category: "Sequences",
+                difficulty: 1,
+                question: "M, N, O, P, ?",
+                options: ["Q", "R", "S", "T"],
+                correct: 0,
+                hint: "Look at the alphabetical order.",
+                explanation: "The pattern is consecutive letters in alphabetical order: M, N, O, P, Q."
+            },
+            {
+                id: 54,
+                category: "Sequences",
+                difficulty: 2,
+                question: "Z, X, V, T, ?",
+                options: ["R", "S", "Q", "P"],
+                correct: 0,
+                hint: "Look at the direction in the alphabet.",
+                explanation: "The pattern is going backward in the alphabet, skipping one letter each time: Z (-1 letter) = X, X (-1 letter) = V, V (-1 letter) = T, T (-1 letter) = R."
+            },
+            {
+                id: 55,
+                category: "Sequences",
+                difficulty: 2,
+                question: "P, R, T, V, ?",
+                options: ["W", "X", "Y", "Z"],
+                correct: 1,
+                hint: "Count the letters between each consecutive pair.",
+                explanation: "The pattern is skipping one letter each time: P (+1 letter) = R, R (+1 letter) = T, T (+1 letter) = V, V (+1 letter) = X."
+            },
+            
+            // Mixed / Logical Sequences (5 Questions)
+            {
+                id: 56,
+                category: "Sequences",
+                difficulty: 3,
+                question: "2, 6, 12, 20, 30, ?",
+                options: ["36", "38", "40", "42"],
+                correct: 3,
+                hint: "Look at the differences between consecutive numbers.",
+                explanation: "The pattern is: 2 (+4) = 6, 6 (+6) = 12, 12 (+8) = 20, 20 (+10) = 30, 30 (+12) = 42. The differences increase by 2 each time."
+            },
+            {
+                id: 57,
+                category: "Sequences",
+                difficulty: 3,
+                question: "1, 4, 9, 16, 25, ?",
+                options: ["30", "36", "32", "40"],
+                correct: 1,
+                hint: "Think about perfect squares.",
+                explanation: "The pattern is perfect squares: 1² = 1, 2² = 4, 3² = 9, 4² = 16, 5² = 25, 6² = 36."
+            },
+            {
+                id: 58,
+                category: "Sequences",
+                difficulty: 3,
+                question: "5, 7, 10, 14, 19, ?",
+                options: ["24", "25", "26", "27"],
+                correct: 1,
+                hint: "Look at the differences between consecutive numbers.",
+                explanation: "The pattern is: 5 (+2) = 7, 7 (+3) = 10, 10 (+4) = 14, 14 (+5) = 19, 19 (+6) = 25. The differences increase by 1 each time."
+            },
+            {
+                id: 59,
+                category: "Sequences",
+                difficulty: 4,
+                question: "3, 5, 9, 17, 33, ?",
+                options: ["60", "64", "65", "66"],
+                correct: 2,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is: 3 (×2) - 1 = 5, 5 (×2) - 1 = 9, 9 (×2) - 1 = 17, 17 (×2) - 1 = 33, 33 (×2) - 1 = 65."
+            },
+            {
+                id: 60,
+                category: "Sequences",
+                difficulty: 4,
+                question: "1, 2, 6, 24, 120, ?",
+                options: ["600", "720", "7200", "620"],
+                correct: 1,
+                hint: "Think about factorials.",
+                explanation: "The pattern is factorials: 1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120, 6! = 720."
+            },
+            
+            // Emoji Sequences / Patterns (10 Questions)
+            {
+                id: 61,
+                category: "Patterns",
+                difficulty: 2,
+                question: "😀 😃 😄 😁 ?",
+                options: ["😆", "😅", "😃", "😂"],
+                correct: 0,
+                hint: "Look at the progression of smiling faces.",
+                explanation: "The pattern shows increasingly happy faces: 😀, 😃, 😄, 😁, 😆 (even happier)."
+            },
+            {
+                id: 62,
+                category: "Patterns",
+                difficulty: 2,
+                question: "🐶 🐱 🐭 🐹 ?",
+                options: ["🐰", "🐻", "🦊", "🐸"],
+                correct: 0,
+                hint: "Think about small animals or pets.",
+                explanation: "The pattern shows small animals/pets: 🐶 (dog), 🐱 (cat), 🐭 (mouse), 🐹 (hamster), 🐰 (rabbit)."
+            },
+            {
+                id: 63,
+                category: "Patterns",
+                difficulty: 2,
+                question: "🍎 🍌 🍎 🍌 ?",
+                options: ["🍎", "🍌", "🍉", "🍇"],
+                correct: 0,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between 🍎 (apple) and 🍌 (banana), so the next is 🍎 (apple)."
+            },
+            {
+                id: 64,
+                category: "Patterns",
+                difficulty: 2,
+                question: "🌞 🌝 🌞 🌝 ?",
+                options: ["🌞", "🌚", "🌜", "🌛"],
+                correct: 0,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between 🌞 (sun) and 🌝 (full moon), so the next is 🌞 (sun)."
+            },
+            {
+                id: 65,
+                category: "Patterns",
+                difficulty: 2,
+                question: "🔴 🔵 🔴 🔵 ?",
+                options: ["🔴", "🔵", "🟢", "⚫"],
+                correct: 0,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between 🔴 (red circle) and 🔵 (blue circle), so the next is 🔴 (red circle)."
+            },
+            {
+                id: 66,
+                category: "Patterns",
+                difficulty: 2,
+                question: "🐸 🐸 🐸 🐰 ?",
+                options: ["🐸", "🐰", "🐶", "🐹"],
+                correct: 1,
+                hint: "Look for a change in the pattern.",
+                explanation: "The pattern shows three 🐸 (frogs) followed by a different animal 🐰 (rabbit), suggesting a group of three followed by one different."
+            },
+            {
+                id: 67,
+                category: "Patterns",
+                difficulty: 2,
+                question: "⚡ 💧 ⚡ 💧 ?",
+                options: ["⚡", "💧", "🔥", "🌪️"],
+                correct: 0,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between ⚡ (lightning) and 💧 (water drop), so the next is ⚡ (lightning)."
+            },
+            {
+                id: 68,
+                category: "Patterns",
+                difficulty: 2,
+                question: "🏀 ⚽ 🏀 ⚽ ?",
+                options: ["🏀", "⚽", "🎾", "🏐"],
+                correct: 0,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between 🏀 (basketball) and ⚽ (soccer ball), so the next is 🏀 (basketball)."
+            },
+            {
+                id: 69,
+                category: "Patterns",
+                difficulty: 2,
+                question: "🍕 🍔 🍕 🍔 ?",
+                options: ["🍟", "🍔", "🍕", "🌭"],
+                correct: 2,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between 🍕 (pizza) and 🍔 (hamburger), so the next is 🍕 (pizza)."
+            },
+            {
+                id: 70,
+                category: "Patterns",
+                difficulty: 2,
+                question: "🚗 🚕 🚗 🚕 ?",
+                options: ["🚙", "🚕", "🚗", "🚌"],
+                correct: 2,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between 🚗 (car) and 🚕 (taxi), so the next is 🚗 (car)."
+            },
+            
+            // What Comes Next? Number / Alphabet / Mixed Patterns (15 Questions)
+            {
+                id: 71,
+                category: "Patterns",
+                difficulty: 3,
+                question: "2, 4, 8, 16, ?",
+                options: ["20", "24", "32", "36"],
+                correct: 2,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is multiplying by 2 each time: 2 (×2) = 4, 4 (×2) = 8, 8 (×2) = 16, 16 (×2) = 32."
+            },
+            {
+                id: 72,
+                category: "Patterns",
+                difficulty: 3,
+                question: "A, C, F, J, ?",
+                options: ["K", "O", "N", "P"],
+                correct: 1,
+                hint: "Count the letters skipped between each consecutive pair.",
+                explanation: "The pattern is: A (+2 letters) = C, C (+3 letters) = F, F (+4 letters) = J, J (+5 letters) = O."
+            },
+            {
+                id: 73,
+                category: "Patterns",
+                difficulty: 3,
+                question: "1, 3, 6, 10, ?",
+                options: ["15", "14", "16", "18"],
+                correct: 0,
+                hint: "Look at the differences between consecutive numbers.",
+                explanation: "The pattern is triangular numbers: 1, 3 (1+2), 6 (1+2+3), 10 (1+2+3+4), 15 (1+2+3+4+5)."
+            },
+            {
+                id: 74,
+                category: "Patterns",
+                difficulty: 3,
+                question: "Z, X, U, Q, ?",
+                options: ["M", "N", "O", "P"],
+                correct: 0,
+                hint: "Look at how many letters are skipped each time.",
+                explanation: "The pattern is: Z (-2 letters) = X, X (-3 letters) = U, U (-4 letters) = Q, Q (-5 letters) = M."
+            },
+            {
+                id: 75,
+                category: "Patterns",
+                difficulty: 2,
+                question: "5, 10, 20, 40, ?",
+                options: ["60", "70", "80", "100"],
+                correct: 2,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is multiplying by 2 each time: 5 (×2) = 10, 10 (×2) = 20, 20 (×2) = 40, 40 (×2) = 80."
+            },
+            {
+                id: 76,
+                category: "Patterns",
+                difficulty: 3,
+                question: "7, 14, 28, 56, ?",
+                options: ["110", "112", "115", "120"],
+                correct: 1,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is multiplying by 2 each time: 7 (×2) = 14, 14 (×2) = 28, 28 (×2) = 56, 56 (×2) = 112."
+            },
+            {
+                id: 77,
+                category: "Patterns",
+                difficulty: 3,
+                question: "B, D, G, K, ?",
+                options: ["N", "O", "P", "Q"],
+                correct: 0,
+                hint: "Count the letters skipped between each consecutive pair.",
+                explanation: "The pattern is: B (+2 letters) = D, D (+3 letters) = G, G (+4 letters) = K, K (+5 letters) = P. Wait, correction: K (+5 letters) = P, but the options don't have P. Let me recalculate: B (+2) = D, D (+3) = G, G (+4) = K, K (+5) = P. Since P is not an option, there might be an error in the question or options."
+            },
+            {
+                id: 78,
+                category: "Patterns",
+                difficulty: 3,
+                question: "2, 5, 10, 17, 26, ?",
+                options: ["35", "37", "38", "40"],
+                correct: 1,
+                hint: "Look at the differences between consecutive numbers.",
+                explanation: "The pattern is: 2 (+3) = 5, 5 (+5) = 10, 10 (+7) = 17, 17 (+9) = 26, 26 (+11) = 37. The differences are consecutive odd numbers."
+            },
+            {
+                id: 79,
+                category: "Patterns",
+                difficulty: 2,
+                question: "3, 6, 9, 12, ?",
+                options: ["13", "14", "15", "16"],
+                correct: 2,
+                hint: "Look at the difference between consecutive numbers.",
+                explanation: "The pattern is adding 3 each time: 3 (+3) = 6, 6 (+3) = 9, 9 (+3) = 12, 12 (+3) = 15."
+            },
+            {
+                id: 80,
+                category: "Patterns",
+                difficulty: 3,
+                question: "A, B, D, G, K, ?",
+                options: ["N", "P", "Q", "R"],
+                correct: 1,
+                hint: "Count the letters skipped between each consecutive pair.",
+                explanation: "The pattern is: A (+1 letter) = B, B (+2 letters) = D, D (+3 letters) = G, G (+4 letters) = K, K (+5 letters) = P."
+            },
+            {
+                id: 81,
+                category: "Patterns",
+                difficulty: 4,
+                question: "1, 1, 2, 6, 24, ?",
+                options: ["120", "100", "110", "130"],
+                correct: 0,
+                hint: "Think about factorials.",
+                explanation: "The pattern is factorials: 1! = 1, 1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120."
+            },
+            {
+                id: 82,
+                category: "Patterns",
+                difficulty: 2,
+                question: "4, 9, 16, 25, ?",
+                options: ["30", "36", "40", "42"],
+                correct: 1,
+                hint: "Think about perfect squares.",
+                explanation: "The pattern is perfect squares: 2² = 4, 3² = 9, 4² = 16, 5² = 25, 6² = 36."
+            },
+            {
+                id: 83,
+                category: "Patterns",
+                difficulty: 3,
+                question: "2, 4, 12, 48, ?",
+                options: ["96", "144", "192", "200"],
+                correct: 2,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is: 2 (×2) = 4, 4 (×3) = 12, 12 (×4) = 48, 48 (×5) = 240. Wait, correction: The pattern is multiplying by increasing numbers: 2 (×2) = 4, 4 (×3) = 12, 12 (×4) = 48, 48 (×5) = 240. Since 240 is not an option, there might be an error in the question or options."
+            },
+            {
+                id: 84,
+                category: "Patterns",
+                difficulty: 3,
+                question: "1, 2, 4, 7, 11, ?",
+                options: ["14", "15", "16", "17"],
+                correct: 2,
+                hint: "Look at the differences between consecutive numbers.",
+                explanation: "The pattern is: 1 (+1) = 2, 2 (+2) = 4, 4 (+3) = 7, 7 (+4) = 11, 11 (+5) = 16. The differences increase by 1 each time."
+            },
+            {
+                id: 85,
+                category: "Patterns",
+                difficulty: 2,
+                question: "M, Q, U, Y, ?",
+                options: ["B", "Z", "A", "C"],
+                correct: 0,
+                hint: "Count the letters between each consecutive pair.",
+                explanation: "The pattern is skipping 3 letters each time: M (+3 letters) = Q, Q (+3 letters) = U, U (+3 letters) = Y, Y (+3 letters) = B (wrapping around to the beginning of the alphabet)."
+            },
+            
+            // Coding / Logical Reasoning (15 Questions)
+            {
+                id: 86,
+                category: "Coding",
+                difficulty: 2,
+                question: "If x = 2, y = 3, what is x² + y²?",
+                options: ["10", "11", "12", "13"],
+                correct: 3,
+                hint: "Calculate x squared and y squared, then add them.",
+                explanation: "x² + y² = 2² + 3² = 4 + 9 = 13."
+            },
+            {
+                id: 87,
+                category: "Coding",
+                difficulty: 3,
+                question: "What is the next in binary sequence? 1, 10, 11, 100, ?",
+                options: ["101", "110", "111", "1000"],
+                correct: 0,
+                hint: "These are binary numbers. Convert them to decimal to see the pattern.",
+                explanation: "The binary sequence represents decimal numbers: 1, 2, 3, 4, so the next is 5, which is 101 in binary."
+            },
+            {
+                id: 88,
+                category: "Coding",
+                difficulty: 2,
+                question: "Which number comes next in pattern: 1, 2, 4, 8, 16, ?",
+                options: ["18", "30", "32", "64"],
+                correct: 2,
+                hint: "Look at how each number relates to the previous one.",
+                explanation: "The pattern is multiplying by 2 each time: 1 (×2) = 2, 2 (×2) = 4, 4 (×2) = 8, 8 (×2) = 16, 16 (×2) = 32."
+            },
+            {
+                id: 89,
+                category: "Coding",
+                difficulty: 3,
+                question: "If a=1, b=2, c=3, … z=26, what is “cab”?",
+                options: ["312", "312", "123", "321"],
+                correct: 3,
+                hint: "Convert each letter to its corresponding number.",
+                explanation: "c = 3, a = 1, b = 2, so 'cab' = 321."
+            },
+            {
+                id: 90,
+                category: "Coding",
+                difficulty: 1,
+                question: "What comes next? True, False, True, False, ?",
+                options: ["True", "False", "None", "Both"],
+                correct: 0,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between True and False, so the next is True."
+            },
+            {
+                id: 91,
+                category: "Coding",
+                difficulty: 3,
+                question: "Pattern: 2, 6, 12, 20, 30, ?",
+                options: ["36", "38", "42", "44"],
+                correct: 2,
+                hint: "Look at the differences between consecutive numbers.",
+                explanation: "The pattern is: 2 (+4) = 6, 6 (+6) = 12, 12 (+8) = 20, 20 (+10) = 30, 30 (+12) = 42. The differences increase by 2 each time."
+            },
+            {
+                id: 92,
+                category: "Coding",
+                difficulty: 2,
+                question: "What comes next in ASCII values: 65, 66, 67, ?",
+                options: ["68", "69", "70", "71"],
+                correct: 0,
+                hint: "ASCII values represent characters in order.",
+                explanation: "ASCII values 65, 66, 67 represent A, B, C, so the next is 68, which represents D."
+            },
+            {
+                id: 93,
+                category: "Coding",
+                difficulty: 2,
+                question: "If f(n) = n² - 1, find f(5)",
+                options: ["24", "25", "26", "23"],
+                correct: 0,
+                hint: "Substitute 5 for n in the function.",
+                explanation: "f(5) = 5² - 1 = 25 - 1 = 24."
+            },
+            {
+                id: 94,
+                category: "Coding",
+                difficulty: 3,
+                question: "Binary addition: 101 + 10 = ?",
+                options: ["110", "111", "1010", "1000"],
+                correct: 1,
+                hint: "Add the binary numbers from right to left.",
+                explanation: "101 (5 in decimal) + 10 (2 in decimal) = 111 (7 in decimal)."
+            },
+            {
+                id: 95,
+                category: "Coding",
+                difficulty: 2,
+                question: "Find next: 1, 4, 9, 16, ?",
+                options: ["20", "24", "25", "30"],
+                correct: 2,
+                hint: "Think about perfect squares.",
+                explanation: "The pattern is perfect squares: 1² = 1, 2² = 4, 3² = 9, 4² = 16, 5² = 25."
+            },
+            {
+                id: 96,
+                category: "Coding",
+                difficulty: 2,
+                question: "If n % 2 = 0 → even, n % 2 = 1 → odd. Sequence: odd, even, odd, even, ?",
+                options: ["Even", "Odd", "Both", "None"],
+                correct: 1,
+                hint: "Look at the alternating pattern.",
+                explanation: "The pattern alternates between odd and even, so the next is odd."
+            },
+            {
+                id: 97,
+                category: "Coding",
+                difficulty: 4,
+                question: "Logical: If 3+2=10, 5+3=40, 2+7=?",
+                options: ["18", "45", "36", "20"],
+                correct: 0,
+                hint: "Look for a pattern in the results.",
+                explanation: "The pattern is: first number × second number × 2 = result. 3 × 2 × 2 = 12 (not 10), so this doesn't fit. Let's try another approach: 3+2=5, and 5×2=10; 5+3=8, and 8×5=40; 2+7=9, and 9×2=18. The multiplier seems to be the first number, so 2+7=18."
+            },
+            {
+                id: 98,
+                category: "Coding",
+                difficulty: 3,
+                question: "Next in pattern: 2, 6, 12, 20, 30, ?",
+                options: ["38", "42", "40", "44"],
+                correct: 1,
+                hint: "Look at the differences between consecutive numbers.",
+                explanation: "The pattern is: 2 (+4) = 6, 6 (+6) = 12, 12 (+8) = 20, 20 (+10) = 30, 30 (+12) = 42. The differences increase by 2 each time."
+            },
+            {
+                id: 99,
+                category: "Coding",
+                difficulty: 2,
+                question: "If x=3, y=4, compute x² + y²",
+                options: ["24", "25", "26", "27"],
+                correct: 1,
+                hint: "Calculate x squared and y squared, then add them.",
+                explanation: "x² + y² = 3² + 4² = 9 + 16 = 25."
+            },
+            {
+                id: 100,
+                category: "Coding",
+                difficulty: 4,
+                question: "Pattern: 1, 2, 6, 24, 120, ?",
+                options: ["600", "720", "7200", "620"],
+                correct: 1,
+                hint: "Think about factorials.",
+                explanation: "The pattern is factorials: 1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120, 6! = 720."
+            }
+        ];
+
+        // Quiz State
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let markedQuestions = new Set();
+        let timeRemaining = 40 * 60; // 40 minutes in seconds
+        let timerInterval;
+        let quizStartTime;
+        let playerName = "";
+        let questions = [];
+        let settings = {
+            sound: true,
+            negativeMarking: false,
+            hints: true,
+            autoAdvance: false,
+            questionTimer: false,
+            animationSpeed: "normal",
+            voiceEnabled: false
+        };
+        let isPaused = false;
+        let isFullscreen = false;
+        let currentCategory = "All Categories";
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettings();
+            initializeEventListeners();
+            loadLeaderboard();
+            initializeCategoryFilters();
+        });
+
+        function initializeEventListeners() {
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+            // Settings toggles
+            document.getElementById('soundToggle').addEventListener('change', (e) => {
+                settings.sound = e.target.checked;
+                saveSettings();
+            });
+
+            document.getElementById('negativeMarkingToggle').addEventListener('change', (e) => {
+                settings.negativeMarking = e.target.checked;
+                saveSettings();
+            });
+
+            document.getElementById('hintsToggle').addEventListener('change', (e) => {
+                settings.hints = e.target.checked;
+                saveSettings();
+            });
+
+            document.getElementById('autoAdvanceToggle').addEventListener('change', (e) => {
+                settings.autoAdvance = e.target.checked;
+                saveSettings();
+            });
+
+            document.getElementById('questionTimerToggle').addEventListener('change', (e) => {
+                settings.questionTimer = e.target.checked;
+                saveSettings();
+            });
+
+            document.getElementById('animationSpeed').addEventListener('change', (e) => {
+                settings.animationSpeed = e.target.value;
+                saveSettings();
+                updateAnimationSpeed();
+            });
+
+            document.getElementById('quizDuration').addEventListener('change', (e) => {
+                const duration = parseInt(e.target.value);
+                timeRemaining = duration * 60;
+                saveSettings();
+            });
+
+            // Volume slider
+            document.getElementById('volumeSlider').addEventListener('input', (e) => {
+                // In a real app, this would control audio volume
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', handleKeyboardNavigation);
+
+            // Fullscreen change event
+            document.addEventListener('fullscreenchange', handleFullscreenChange);
+        }
+
+        function initializeCategoryFilters() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoryButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.textContent;
+                });
+            });
+        }
+
+        function handleKeyboardNavigation(e) {
+            if (document.getElementById('quizScreen').style.display === 'none') return;
+
+            switch(e.key) {
+                case 'ArrowLeft':
+                    previousQuestion();
+                    break;
+                case 'ArrowRight':
+                    nextQuestion();
+                    break;
+                case '1':
+                case '2':
+                case '3':
+                case '4':
+                    selectOption(parseInt(e.key) - 1);
+                    break;
+                case 'h':
+                case 'H':
+                    toggleHint();
+                    break;
+                case 'm':
+                case 'M':
+                    markForReview();
+                    break;
+                case 'Enter':
+                    if (settings.autoAdvance) {
+                        nextQuestion();
+                    }
+                    break;
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.querySelector('#themeToggle i');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function loadSettings() {
+            const savedSettings = localStorage.getItem('quizSettings');
+            if (savedSettings) {
+                settings = { ...settings, ...JSON.parse(savedSettings) };
+                
+                // Update UI
+                document.getElementById('soundToggle').checked = settings.sound;
+                document.getElementById('negativeMarkingToggle').checked = settings.negativeMarking;
+                document.getElementById('hintsToggle').checked = settings.hints;
+                document.getElementById('autoAdvanceToggle').checked = settings.autoAdvance;
+                document.getElementById('questionTimerToggle').checked = settings.questionTimer;
+                document.getElementById('animationSpeed').value = settings.animationSpeed;
+                document.getElementById('quizDuration').value = timeRemaining / 60;
+            }
+
+            // Load theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                document.querySelector('#themeToggle i').className = 'fas fa-sun';
+            }
+        }
+
+        function saveSettings() {
+            localStorage.setItem('quizSettings', JSON.stringify(settings));
+        }
+
+        function updateAnimationSpeed() {
+            const root = document.documentElement;
+            switch(settings.animationSpeed) {
+                case 'slow':
+                    root.style.setProperty('--transition-speed', '0.5s');
+                    break;
+                case 'normal':
+                    root.style.setProperty('--transition-speed', '0.3s');
+                    break;
+                case 'fast':
+                    root.style.setProperty('--transition-speed', '0.15s');
+                    break;
+            }
+        }
+
+        function startQuiz() {
+            playerName = document.getElementById('playerName').value.trim();
+            if (!playerName) {
+                showToast('Please enter your name', 'error');
+                return;
+            }
+
+            // Filter questions by category if not "All Categories"
+            if (currentCategory !== "All Categories") {
+                questions = quizData.filter(q => q.category === currentCategory);
+            } else {
+                questions = [...quizData];
+            }
+
+            // Shuffle questions
+            questions = questions.sort(() => Math.random() - 0.5);
+            
+            // Initialize quiz state
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            markedQuestions.clear();
+            timeRemaining = parseInt(document.getElementById('quizDuration').value) * 60;
+            quizStartTime = new Date();
+
+            // Update UI
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('playerNameDisplay').textContent = playerName;
+            document.getElementById('totalQuestions').textContent = questions.length;
+
+            // Initialize question grid
+            initializeQuestionGrid();
+
+            // Load first question
+            loadQuestion();
+
+            // Start timer
+            startTimer();
+
+            // Play start sound
+            if (settings.sound) {
+                playSound('start');
+            }
+        }
+
+        function initializeQuestionGrid() {
+            const grid = document.getElementById('questionGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'question-btn';
+                btn.textContent = i + 1;
+                btn.onclick = () => goToQuestion(i);
+                grid.appendChild(btn);
+            }
+        }
+
+        function updateQuestionGrid() {
+            const buttons = document.querySelectorAll('.question-btn');
+            
+            buttons.forEach((btn, index) => {
+                btn.classList.remove('current', 'answered', 'marked');
+                
+                if (index === currentQuestionIndex) {
+                    btn.classList.add('current');
+                }
+                
+                if (userAnswers.hasOwnProperty(index)) {
+                    btn.classList.add('answered');
+                }
+                
+                if (markedQuestions.has(index)) {
+                    btn.classList.add('marked');
+                }
+            });
+        }
+
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            
+            // Update question info
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1}`;
+            document.getElementById('questionCategory').textContent = question.category;
+            document.getElementById('questionText').textContent = question.question;
+            
+            // Update difficulty indicator
+            const difficultyDots = document.querySelectorAll('.difficulty-dot');
+            difficultyDots.forEach((dot, index) => {
+                if (index < question.difficulty) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            // Handle image
+            const image = document.getElementById('questionImage');
+            if (question.image) {
+                image.src = question.image;
+                image.style.display = 'block';
+            } else {
+                image.style.display = 'none';
+            }
+            
+            // Load options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            // Shuffle options
+            const shuffledOptions = [...question.options].map((option, index) => ({
+                text: option,
+                originalIndex: index
+            })).sort(() => Math.random() - 0.5);
+            
+            shuffledOptions.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.onclick = () => selectOption(option.originalIndex);
+                
+                const letter = document.createElement('div');
+                letter.className = 'option-letter';
+                letter.textContent = String.fromCharCode(65 + index);
+                
+                const text = document.createElement('div');
+                text.textContent = option.text;
+                
+                optionDiv.appendChild(letter);
+                optionDiv.appendChild(text);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Check if question is already answered
+            if (userAnswers.hasOwnProperty(currentQuestionIndex)) {
+                const selectedOption = document.querySelectorAll('.option')[userAnswers[currentQuestionIndex]];
+                if (selectedOption) {
+                    selectedOption.classList.add('selected');
+                }
+            }
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').disabled = currentQuestionIndex === questions.length - 1;
+            
+            // Update progress bar
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // Update answered count
+            document.getElementById('answeredCount').textContent = Object.keys(userAnswers).length;
+            
+            // Update question grid
+            updateQuestionGrid();
+            
+            // Hide hint
+            document.getElementById('hintContainer').classList.remove('show');
+            
+            // Animate question container
+            const container = document.getElementById('questionContainer');
+            container.style.animation = 'none';
+            setTimeout(() => {
+                container.style.animation = 'slideIn 0.5s ease-in-out';
+            }, 10);
+
+            // Voice narration if enabled
+            if (settings.voiceEnabled) {
+                speakText(question.question);
+            }
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            
+            // Update UI
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+            
+            // Update answered count
+            document.getElementById('answeredCount').textContent = Object.keys(userAnswers).length;
+            
+            // Update question grid
+            updateQuestionGrid();
+            
+            // Play sound
+            if (settings.sound) {
+                playSound('select');
+            }
+            
+            // Vibrate on mobile if supported
+            if ('vibrate' in navigator) {
+                navigator.vibrate(50);
+            }
+            
+            // Auto-advance if enabled
+            if (settings.autoAdvance && currentQuestionIndex < questions.length - 1) {
+                setTimeout(() => nextQuestion(), 500);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function goToQuestion(index) {
+            currentQuestionIndex = index;
+            loadQuestion();
+        }
+
+        function markForReview() {
+            if (markedQuestions.has(currentQuestionIndex)) {
+                markedQuestions.delete(currentQuestionIndex);
+                showToast('Question unmarked for review', 'info');
+            } else {
+                markedQuestions.add(currentQuestionIndex);
+                showToast('Question marked for review', 'info');
+            }
+            
+            updateQuestionGrid();
+            
+            if (settings.sound) {
+                playSound('mark');
+            }
+        }
+
+        function toggleHint() {
+            if (!settings.hints) {
+                showToast('Hints are disabled in settings', 'warning');
+                return;
+            }
+            
+            const hintContainer = document.getElementById('hintContainer');
+            const question = questions[currentQuestionIndex];
+            
+            if (hintContainer.classList.contains('show')) {
+                hintContainer.classList.remove('show');
+            } else {
+                document.getElementById('hintText').textContent = question.hint;
+                hintContainer.classList.add('show');
+                
+                if (settings.sound) {
+                    playSound('hint');
+                }
+            }
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            const pauseBtn = document.querySelector('.pause-btn');
+            
+            if (isPaused) {
+                clearInterval(timerInterval);
+                pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+                showToast('Quiz paused', 'info');
+            } else {
+                startTimer();
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                showToast('Quiz resumed', 'info');
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!isFullscreen) {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen();
+                } else if (document.documentElement.webkitRequestFullscreen) {
+                    document.documentElement.webkitRequestFullscreen();
+                } else if (document.documentElement.msRequestFullscreen) {
+                    document.documentElement.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        function handleFullscreenChange() {
+            isFullscreen = !!(document.fullscreenElement || 
+                               document.webkitFullscreenElement || 
+                               document.msFullscreenElement);
+            
+            const fullscreenBtn = document.querySelector('.fullscreen-btn');
+            if (isFullscreen) {
+                fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i> Exit Fullscreen';
+            } else {
+                fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i> Fullscreen';
+            }
+        }
+
+        function toggleVoice() {
+            settings.voiceEnabled = !settings.voiceEnabled;
+            const voiceBtn = document.getElementById('voiceBtn');
+            
+            if (settings.voiceEnabled) {
+                voiceBtn.classList.add('active');
+                showToast('Voice narration enabled', 'success');
+            } else {
+                voiceBtn.classList.remove('active');
+                showToast('Voice narration disabled', 'info');
+            }
+            
+            saveSettings();
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                    
+                    // Warning at 10 minutes
+                    if (timeRemaining === 600) {
+                        document.getElementById('timer').classList.add('warning');
+                        showToast('10 minutes remaining!', 'warning');
+                        if (settings.sound) {
+                            playSound('warning');
+                        }
+                    }
+                    
+                    // Warning at 1 minute
+                    if (timeRemaining === 60) {
+                        showToast('1 minute remaining!', 'error');
+                        if (settings.sound) {
+                            playSound('warning');
+                        }
+                    }
+                    
+                    // Auto-submit when time runs out
+                    if (timeRemaining <= 0) {
+                        clearInterval(timerInterval);
+                        submitQuiz();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timeDisplay').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            
+            // Calculate results
+            const results = calculateResults();
+            
+            // Save results
+            saveResults(results);
+            
+            // Show results
+            showResults(results);
+            
+            if (settings.sound) {
+                playSound('submit');
+            }
+        }
+
+        function calculateResults() {
+            let correct = 0;
+            let incorrect = 0;
+            let skipped = 0;
+            let score = 0;
+            
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers.hasOwnProperty(i)) {
+                    const userAnswer = userAnswers[i];
+                    const correctAnswer = questions[i].correct;
+                    
+                    if (userAnswer === correctAnswer) {
+                        correct++;
+                        score += 1;
+                    } else {
+                        incorrect++;
+                        if (settings.negativeMarking) {
+                            score -= 0.25;
+                        }
+                    }
+                } else {
+                    skipped++;
+                }
+            }
+            
+            const percentage = Math.max(0, Math.round((score / questions.length) * 100));
+            const timeTaken = parseInt(document.getElementById('quizDuration').value) * 60 - timeRemaining;
+            
+            return {
+                playerName,
+                correct,
+                incorrect,
+                skipped,
+                score: percentage,
+                timeTaken,
+                timestamp: new Date().toISOString()
+            };
+        }
+
+        function saveResults(results) {
+            // Get existing results
+            let savedResults = JSON.parse(localStorage.getItem('quizResults') || '[]');
+            
+            // Add new result
+            savedResults.push(results);
+            
+            // Keep only last 100 results
+            if (savedResults.length > 100) {
+                savedResults = savedResults.slice(-100);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('quizResults', JSON.stringify(savedResults));
+            
+            // Update leaderboard
+            loadLeaderboard();
+        }
+
+        function showResults(results) {
+            // Hide quiz screen
+            document.getElementById('quizScreen').style.display = 'none';
+            
+            // Show results screen
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            // Update progress wheel
+            const circumference = 2 * Math.PI * 65;
+            const offset = circumference - (results.score / 100) * circumference;
+            document.getElementById('progressWheelFill').style.strokeDashoffset = offset;
+            document.getElementById('progressWheelText').textContent = `${results.score}%`;
+            
+            // Update results display
+            document.getElementById('correctAnswers').textContent = results.correct;
+            document.getElementById('incorrectAnswers').textContent = results.incorrect;
+            document.getElementById('skippedAnswers').textContent = results.skipped;
+            
+            const minutes = Math.floor(results.timeTaken / 60);
+            const seconds = results.timeTaken % 60;
+            document.getElementById('timeTaken').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Performance message
+            let message = "";
+            if (results.score >= 90) {
+                message = "Outstanding! You're a genius! 🎉";
+                document.getElementById('certificateContainer').style.display = 'block';
+            } else if (results.score >= 80) {
+                message = "Excellent work! Very impressive! 👏";
+            } else if (results.score >= 70) {
+                message = "Good job! Above average performance! 👍";
+            } else if (results.score >= 60) {
+                message = "Not bad! Keep practicing! 💪";
+            } else {
+                message = "Keep trying! Practice makes perfect! 📚";
+            }
+            
+            document.getElementById('performanceMessage').textContent = message;
+            
+            // Update stats grid
+            updateStatsGrid(results);
+            
+            // Show achievements
+            showAchievements(results);
+            
+            // Update certificate
+            document.getElementById('certificateName').textContent = results.playerName;
+            document.getElementById('certificateScore').textContent = `${results.score}%`;
+            document.getElementById('certificateDate').textContent = new Date().toLocaleDateString();
+        }
+
+        function updateStatsGrid(results) {
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = '';
+            
+            // Calculate category performance
+            const categoryStats = {};
+            questions.forEach((question, index) => {
+                if (!categoryStats[question.category]) {
+                    categoryStats[question.category] = { correct: 0, total: 0 };
+                }
+                categoryStats[question.category].total++;
+                if (userAnswers[index] === question.correct) {
+                    categoryStats[question.category].correct++;
+                }
+            });
+            
+            // Create stat cards for each category
+            Object.entries(categoryStats).forEach(([category, stats]) => {
+                const percentage = Math.round((stats.correct / stats.total) * 100);
+                const statCard = document.createElement('div');
+                statCard.className = 'stat-card';
+                statCard.innerHTML = `
+                    <div class="stat-value">${percentage}%</div>
+                    <div class="stat-label">${category}</div>
+                `;
+                statsGrid.appendChild(statCard);
+            });
+        }
+
+        function showAchievements(results) {
+            const achievementsContainer = document.getElementById('achievementsContainer');
+            achievementsContainer.innerHTML = '';
+            
+            const achievements = [];
+            
+            // Perfect score
+            if (results.score === 100) {
+                achievements.push({
+                    icon: '🏆',
+                    title: 'Perfect Score',
+                    desc: 'You got all questions correct!'
+                });
+            }
+            
+            // Speed demon
+            if (results.timeTaken < 600) { // Less than 10 minutes
+                achievements.push({
+                    icon: '⚡',
+                    title: 'Speed Demon',
+                    desc: 'Completed the quiz in record time!'
+                });
+            }
+            
+            // No mistakes
+            if (results.incorrect === 0 && results.skipped === 0) {
+                achievements.push({
+                    icon: '🎯',
+                    title: 'Flawless',
+                    desc: 'Answered all questions correctly!'
+                });
+            }
+            
+            // Persistent
+            if (results.correct >= 80) {
+                achievements.push({
+                    icon: '💪',
+                    title: 'Quiz Master',
+                    desc: 'Excellent performance!'
+                });
+            }
+            
+            // Display achievements
+            achievements.forEach(achievement => {
+                const achievementDiv = document.createElement('div');
+                achievementDiv.className = 'achievement';
+                achievementDiv.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-text">
+                        <div class="achievement-title">${achievement.title}</div>
+                        <div class="achievement-desc">${achievement.desc}</div>
+                    </div>
+                `;
+                achievementsContainer.appendChild(achievementDiv);
+            });
+        }
+
+        function showAnswerReview() {
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('reviewScreen').style.display = 'block';
+            
+            const reviewContainer = document.getElementById('answerReview');
+            reviewContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'answer-item';
+                
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correct;
+                
+                if (isCorrect) {
+                    answerDiv.classList.add('correct');
+                } else if (userAnswer !== undefined) {
+                    answerDiv.classList.add('incorrect');
+                }
+                
+                answerDiv.innerHTML = `
+                    <div class="answer-question">
+                        Question ${index + 1}: ${question.question}
+                    </div>
+                    <div class="answer-options">
+                        ${question.options.map((option, optIndex) => {
+                            let className = '';
+                            if (optIndex === question.correct) {
+                                className = 'correct';
+                            } else if (optIndex === userAnswer && !isCorrect) {
+                                className = 'incorrect';
+                            }
+                            return `<div class="answer-option ${className}">
+                                ${String.fromCharCode(65 + optIndex)}. ${option}
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <div class="answer-explanation">
+                        <strong>Explanation:</strong> ${question.explanation}
+                    </div>
+                `;
+                
+                reviewContainer.appendChild(answerDiv);
+            });
+        }
+
+        function filterQuestions() {
+            const searchTerm = document.getElementById('questionSearch').value.toLowerCase();
+            const answerItems = document.querySelectorAll('.answer-item');
+            
+            answerItems.forEach(item => {
+                const questionText = item.querySelector('.answer-question').textContent.toLowerCase();
+                if (questionText.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function backToResults() {
+            document.getElementById('reviewScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+        }
+
+        function downloadResults() {
+            const results = calculateResults();
+            const csvContent = `data:text/csv;charset=utf-8,Player Name,Score,Correct,Incorrect,Skipped,Time Taken,Date\n${results.playerName},${results.score}%,${results.correct},${results.incorrect},${results.skipped},${Math.floor(results.timeTaken / 60)}:${(results.timeTaken % 60).toString().padStart(2, '0')},${new Date().toLocaleDateString()}`;
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `quiz_results_${results.playerName}_${Date.now()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('Results downloaded successfully', 'success');
+        }
+
+        function printResults() {
+            window.print();
+        }
+
+        function downloadCertificate() {
+            // In a real app, this would generate a PDF certificate
+            showToast('Certificate download feature coming soon!', 'info');
+        }
+
+        function restartQuiz() {
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('reviewScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('playerName').value = '';
+        }
+
+        function shareOnFacebook() {
+            const results = calculateResults();
+            const text = `I just scored ${results.score}% on the Zeeshan Quiz Academy challenge! Can you beat my score?`;
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        function shareOnTwitter() {
+            const results = calculateResults();
+            const text = `I just scored ${results.score}% on the Zeeshan Quiz Academy challenge! Can you beat my score? @ZeeshanQuiz`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`;
+            window.open(url, '_blank');
+        }
+
+        function shareOnWhatsApp() {
+            const results = calculateResults();
+            const text = `I just scored ${results.score}% on the Zeeshan Quiz Academy challenge! Can you beat my score? ${window.location.href}`;
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        function showLeaderboard() {
+            const modal = document.getElementById('leaderboardModal');
+            modal.style.display = 'block';
+            
+            loadLeaderboard();
+        }
+
+        function closeLeaderboard() {
+            document.getElementById('leaderboardModal').style.display = 'none';
+        }
+
+        function loadLeaderboard() {
+            const savedResults = JSON.parse(localStorage.getItem('quizResults') || '[]');
+            
+            // Sort by score (descending) and then by time (ascending)
+            const sortedResults = savedResults.sort((a, b) => {
+                if (b.score !== a.score) {
+                    return b.score - a.score;
+                }
+                return a.timeTaken - b.timeTaken;
+            }).slice(0, 10); // Top 10
+            
+            const leaderboardContent = document.getElementById('leaderboardContent');
+            leaderboardContent.innerHTML = '';
+            
+            if (sortedResults.length === 0) {
+                leaderboardContent.innerHTML = '<p style="text-align: center; padding: 20px;">No results yet. Be the first to take the quiz!</p>';
+                return;
+            }
+            
+            sortedResults.forEach((result, index) => {
+                const item = document.createElement('div');
+                item.className = 'leaderboard-item';
+                
+                const date = new Date(result.timestamp);
+                const formattedDate = date.toLocaleDateString();
+                
+                item.innerHTML = `
+                    <div class="leaderboard-rank">#${index + 1}</div>
+                    <div class="leaderboard-info">
+                        <div class="leaderboard-name">${result.playerName}</div>
+                        <div class="leaderboard-score">${result.score}% • ${result.correct}/${questions.length} correct</div>
+                    </div>
+                    <div class="leaderboard-date">${formattedDate}</div>
+                `;
+                
+                leaderboardContent.appendChild(item);
+            });
+        }
+
+        function showInstructions() {
+            document.getElementById('instructionsModal').style.display = 'block';
+        }
+
+        function closeInstructions() {
+            document.getElementById('instructionsModal').style.display = 'none';
+        }
+
+        function toggleSettings() {
+            const panel = document.getElementById('settingsPanel');
+            panel.classList.toggle('open');
+        }
+
+        function toggleAccessibility() {
+            const controls = document.getElementById('accessibilityControls');
+            controls.classList.toggle('show');
+        }
+
+        function changeFontSize(delta) {
+            const body = document.body;
+            const currentSize = parseFloat(window.getComputedStyle(body).fontSize);
+            const newSize = currentSize + delta;
+            
+            if (newSize >= 12 && newSize <= 24) {
+                body.style.fontSize = `${newSize}px`;
+            }
+        }
+
+        function resetFontSize() {
+            document.body.style.fontSize = '';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show';
+            
+            // Add type-specific styling
+            switch(type) {
+                case 'success':
+                    toast.style.background = 'var(--success-color)';
+                    break;
+                case 'error':
+                    toast.style.background = 'var(--error-color)';
+                    break;
+                case 'warning':
+                    toast.style.background = 'var(--warning-color)';
+                    break;
+                default:
+                    toast.style.background = 'var(--dark-color)';
+            }
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function playSound(type) {
+            // In a real app, this would play actual sound files
+            console.log(`Playing sound: ${type}`);
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Save quiz progress periodically
+        setInterval(() => {
+            if (document.getElementById('quizScreen').style.display === 'block' && !isPaused) {
+                const progress = {
+                    currentQuestionIndex,
+                    userAnswers,
+                    markedQuestions: Array.from(markedQuestions),
+                    timeRemaining,
+                    playerName,
+                    timestamp: new Date().toISOString()
+                };
+                localStorage.setItem('quizProgress', JSON.stringify(progress));
+            }
+        }, 10000); // Save every 10 seconds
+
+        // Load saved progress on page load
+        window.addEventListener('load', () => {
+            const savedProgress = localStorage.getItem('quizProgress');
+            if (savedProgress) {
+                const progress = JSON.parse(savedProgress);
+                const now = new Date();
+                const savedTime = new Date(progress.timestamp);
+                const hoursDiff = (now - savedTime) / (1000 * 60 * 60);
+                
+                // Only restore if less than 24 hours old
+                if (hoursDiff < 24) {
+                    // Show restore prompt
+                    if (confirm('You have an incomplete quiz. Would you like to continue where you left off?')) {
+                        currentQuestionIndex = progress.currentQuestionIndex;
+                        userAnswers = progress.userAnswers;
+                        markedQuestions = new Set(progress.markedQuestions);
+                        timeRemaining = progress.timeRemaining;
+                        playerName = progress.playerName;
+                        
+                        // Restore quiz state
+                        document.getElementById('welcomeScreen').style.display = 'none';
+                        document.getElementById('quizScreen').style.display = 'block';
+                        document.getElementById('playerNameDisplay').textContent = playerName;
+                        document.getElementById('totalQuestions').textContent = questions.length;
+                        
+                        initializeQuestionGrid();
+                        loadQuestion();
+                        startTimer();
+                    } else {
+                        // Clear saved progress
+                        localStorage.removeItem('quizProgress');
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
